@@ -24,7 +24,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     ffmpeg \
     libsndfile1 \
     libgomp1 \
-    curl wget git \
+    curl wget git unzip \
     fonts-liberation fonts-dejavu-core \
     && apt-get clean && rm -rf /var/lib/apt/lists/*
 
