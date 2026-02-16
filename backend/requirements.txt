@@ -1,0 +1,16 @@
+fastapi>=0.110.0
+uvicorn[standard]>=0.27.0
+python-multipart>=0.0.9
+websockets>=12.0
+
+# Audio processing
+audio-separator[gpu]>=0.24.0
+stable-ts>=2.16.0
+
+# Apple Music downloader
+gamdl>=2.8.0
+
+# ML framework (CUDA)
+torch>=2.2.0
+torchaudio>=2.2.0
+onnxruntime>=1.17.0

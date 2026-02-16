@@ -1,0 +1,53 @@
+# ═══════════════════════════════════════════════════════════════════
+# Music Toolkit — Docker Compose for Unraid
+#
+# Setup:
+#   1. Create data directories: mkdir -p data/{output,cookies,models,work}
+#   2. Place your Apple Music cookies.txt in data/cookies/
+#   3. docker compose up -d
+#
+# Access at: http://<your-unraid-ip>:8000
+# ═══════════════════════════════════════════════════════════════════
+
+services:
+  music-toolkit:
+    # ── Pull pre-built image from GHCR ──
+    # Change this to your GitHub username/repo after pushing
+    image: ghcr.io/YOUR_GITHUB_USERNAME/music-toolkit-web:latest
+
+    # ── Or build locally instead ──
+    # build: .
+
+    container_name: music-toolkit
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+
+    # ── NVIDIA GPU passthrough ──
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+    # ── Persistent storage ──
+    volumes:
+      # Output directory — your karaoke videos, separated stems, downloads
+      - ./data/output:/data/output
+
+      # Cookies — place your Apple Music cookies.txt here
+      - ./data/cookies:/data/cookies
+
+      # Model cache — avoid re-downloading models on restart
+      - ./data/models:/models
+
+      # Work directory — temp files during processing (auto-cleaned)
+      - ./data/work:/data/work
+
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=compute,utility
+      - DATA_DIR=/data
+      - MODEL_CACHE=/models
